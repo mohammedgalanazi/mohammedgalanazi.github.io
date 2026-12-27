@@ -1,0 +1,20 @@
+/* The section is taller than the screen so the stage can hold while the aircraft crosses. */
+.qarnas { height: 190svh; background: var(--navy-950); }
+.qarnas__stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; isolation: isolate; }
+.qarnas__glow { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 62% 50% at 54% 50%, #30415f 0%, #2a3a55 22%, #213048 46%, #182437 72%, var(--navy-950) 100%); }
+.qarnas__aircraft { position: absolute; top: 9%; left: 50%; width: min(112vw, 190svh); max-width: none; height: auto; margin-left: calc(min(112vw, 190svh) / -2); pointer-events: none; }
+.qarnas__words { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; padding-bottom: clamp(40px, 8svh, 88px); }
+.qarnas__arabic { grid-area: 1 / 2; max-width: none; font-family: var(--font-ar); font-size: min(23vw, 42svh); font-weight: 600; line-height: 1.15; white-space: nowrap; }
+.qarnas__copy { grid-area: 1 / 1; }
+.qarnas__copy .lead { margin-top: 14px; }
+.qarnas__status { margin-top: 6px; color: var(--accent); font-size: clamp(1.2rem, 1.7vw, 1.55rem); font-weight: 600; line-height: 1.45; }
+
+@media (max-width: 899px) {
+  .qarnas { height: 160svh; }
+  .qarnas__glow { background-image: radial-gradient(ellipse 115% 50% at 50% 50%, #30415f 0%, #2a3a55 22%, #213048 46%, #182437 72%, var(--navy-950) 100%); }
+  .qarnas__aircraft { top: 17%; width: max(150vw, 62svh); margin-left: calc(max(150vw, 62svh) / -2); }
+  .qarnas__words { grid-template-columns: 1fr; gap: 12px; }
+  .qarnas__arabic { grid-area: auto; justify-self: end; font-size: min(36vw, 30svh); }
+  .qarnas__copy { grid-area: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .qarnas { height: auto; } }
