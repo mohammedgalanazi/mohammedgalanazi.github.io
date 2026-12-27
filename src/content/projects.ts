@@ -105,6 +105,7 @@ export const projects: Project[] = [
       { title: 'Read the telemetry', text: 'The flight controller streams its attitude over MAVLink to a laptop.' },
       { title: 'See the loads', text: 'The digital twin copies the motion and estimates how hard each part of the stand is working.' },
     ],
+    stepsMedia: { ...v('f450-motion', 1, 'Animation of the stand turning, rolling, pitching and climbing, then the digital twin showing thrust and the load on each part', 'The four movements of the stand, then the digital twin working out the loads.'), buttonTop: true },
     specs: [
       ['Frame', 'F450, Quad X layout'],
       ['Take-off weight', '1.35 kg'],

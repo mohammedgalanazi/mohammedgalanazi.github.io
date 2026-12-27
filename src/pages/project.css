@@ -60,6 +60,7 @@
 .pp-steps p { color: var(--muted); margin-top: 0.5rem; }
 
 /* Labelled photo */
+.pp-steps-media { display: grid; gap: 48px clamp(40px, 6vw, 96px); }
 .pp-parts { display: grid; gap: 40px clamp(40px, 6vw, 96px); }
 .pp-parts-text p { margin-top: 1.25rem; color: var(--muted); }
 .pp-photo { position: relative; }
@@ -146,6 +147,8 @@
 
 @media (min-width: 900px) {
   .pp-steps, .pp-specs dl { grid-template-columns: 1fr 1fr; }
+  .pp-steps-media { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: center; margin-top: clamp(32px, 4vw, 56px); }
+  .pp-steps-media .pp-steps { grid-template-columns: 1fr; margin-top: 0; }
   .pp-parts { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; }
   .pp-built-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); column-gap: clamp(28px, 3.5vw, 56px); }
 

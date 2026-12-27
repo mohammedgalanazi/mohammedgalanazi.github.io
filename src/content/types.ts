@@ -12,6 +12,8 @@ export interface Media {
   aspect: number;
   alt: string;
   caption?: string;
+  /** Moves the pause button up when the video has text in its bottom right corner. */
+  buttonTop?: boolean;
 }
 export interface Block { title: string; text: string }
 export interface Table { caption: string; evidence?: string; columns: string[]; rows: string[][] }
@@ -38,6 +40,8 @@ export interface Project {
   built: Block[];
   /** How it works, in order. */
   steps?: Block[];
+  /** Shown beside the steps. */
+  stepsMedia?: Media;
   /** A photo with labelled boxes. */
   parts?: Parts;
   specs?: [string, string][];

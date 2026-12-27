@@ -89,7 +89,7 @@ function Video({ media, className = '', eager = false, active = true, load = tru
 
   const running = state === 'playing' || state === 'loading';
   return (
-    <div className={`media media-video ${className}`} style={{ aspectRatio: media.aspect }} data-state={state}>
+    <div className={`media media-video ${className}`} style={{ aspectRatio: media.aspect }} data-state={state} data-button-top={media.buttonTop || undefined}>
       <video ref={ref} src={loaded ? `/${media.src}` : undefined} poster={`/${media.poster}`} aria-label={media.alt} muted loop playsInline preload="auto"
         onPlaying={() => { tries.current = 0; setState('playing'); }}
         onWaiting={() => setState('loading')}

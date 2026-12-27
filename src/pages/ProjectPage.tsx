@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties } from 'react';
 import { useParams } from 'react-router';
 import { MediaView } from '../components/MediaView';
-import { GalleryRow, GalleryStrips, GalleryWall, isStrip } from '../components/project/Gallery';
+import { Figure, GalleryRow, GalleryStrips, GalleryWall, isStrip } from '../components/project/Gallery';
 import { Metrics } from '../components/project/Metrics';
 import { NextProject } from '../components/project/NextProject';
 import { Parts } from '../components/project/Parts';
@@ -85,9 +85,12 @@ function ProjectArticle({ project: p }: { project: Project }) {
         {p.steps && (
           <section className="wrap pp-sec" data-wp>
             <h2 className="pp-h2">How it works</h2>
-            <ol className="pp-steps" role="list">
-              {p.steps.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}
-            </ol>
+            <div className={p.stepsMedia && 'pp-steps-media'}>
+              <ol className="pp-steps" role="list">
+                {p.steps.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}
+              </ol>
+              {p.stepsMedia && <Figure media={p.stepsMedia} />}
+            </div>
           </section>
         )}
 

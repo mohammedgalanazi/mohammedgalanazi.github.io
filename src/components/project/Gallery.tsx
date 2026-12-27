@@ -5,7 +5,7 @@ import { MediaView } from '../MediaView';
 /** Strips and charts need the full width; everything else shares a row of equal height. */
 export const isStrip = (m: Media) => m.aspect > 1.9;
 
-function Figure({ media, strip }: { media: Media; strip?: boolean }) {
+export function Figure({ media, strip }: { media: Media; strip?: boolean }) {
   return (
     <figure className="pp-figure-media" style={{ '--ar': media.aspect } as CSSProperties}>
       {strip ? (
