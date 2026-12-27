@@ -60,7 +60,7 @@ export const skills: { group: string; items: Skill[] }[] = [
 /** Employers are left out on purpose. */
 export const jobs: Job[] = [
   {
-    role: 'Product Development Engineer',
+    role: 'Product Development Specialist',
     dates: 'June 2025 to now',
     points: [
       'Selected from more than 1,000 applicants for an innovation fellowship.',

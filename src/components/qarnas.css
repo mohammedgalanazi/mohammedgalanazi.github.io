@@ -9,6 +9,25 @@
 .qarnas__copy .lead { margin-top: 14px; }
 .qarnas__status { margin-top: 6px; color: var(--accent); font-size: clamp(1.2rem, 1.7vw, 1.55rem); font-weight: 600; line-height: 1.45; }
 
+/* The system behind the aircraft */
+.qsys { padding-block: clamp(72px, 9vw, 130px) clamp(24px, 4vw, 56px); }
+.qsys__mission { margin-top: 20px; max-width: 40em; }
+.qsys__view { position: relative; margin-block: clamp(36px, 5vw, 64px) clamp(28px, 4vw, 52px); }
+.qsys__view img { width: 100%; height: auto; opacity: 0.9; }
+.qsys__box { position: absolute; transition: left 0.55s var(--ease), top 0.55s var(--ease), width 0.55s var(--ease), height 0.55s var(--ease); }
+.qsys__box .brackets { --l: min(26px, 34%); }
+.qsys__box[data-ground] .brackets { opacity: 0.35; }
+.qsys__tag { position: absolute; left: 0; bottom: 100%; padding: 4px 9px; background: var(--sky); color: var(--navy-950); font: 600 14px/1.3 var(--font-head); white-space: nowrap; }
+.qsys__list { list-style: none; padding: 0; display: grid; gap: 0 clamp(28px, 4vw, 64px); }
+.qsys__list li { padding-block: 16px 20px; border-top: 1px solid var(--line); transition: border-color 0.3s; }
+.qsys__list li[data-current] { border-color: var(--sky); }
+.qsys__list button { min-height: 44px; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: 600 clamp(1.25rem, 1.7vw, 1.5rem)/1.2 var(--font-head); transition: color 0.3s; }
+.qsys__list li[data-current] button { color: var(--sky); }
+.qsys__list p { color: var(--muted); }
+.qsys__credit { margin-top: 28px; color: var(--muted); font-size: 0.94rem; }
+@media (min-width: 640px) { .qsys__list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .qsys__list { grid-template-columns: repeat(3, 1fr); } }
+
 @media (max-width: 899px) {
   .qarnas { height: 160svh; }
   .qarnas__glow { background-image: radial-gradient(ellipse 115% 50% at 50% 50%, #21364f 0%, #1c2f47 24%, #16273c 48%, rgb(15 28 48 / 0.8) 74%, transparent 100%); }

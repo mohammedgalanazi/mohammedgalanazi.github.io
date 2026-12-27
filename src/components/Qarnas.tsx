@@ -1,10 +1,11 @@
 import { useRef } from 'react';
 import { qarnas } from '../content/site';
 import { gsap, useGSAP } from '../lib/motion';
+import { QarnasSystem } from './QarnasSystem';
 import './qarnas.css';
 
 export function Qarnas() {
-  const root = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -30,7 +31,8 @@ export function Qarnas() {
   }, { scope: root });
 
   return (
-    <section id="qarnas" ref={root} className="qarnas" aria-labelledby="qarnas-title">
+    <section id="qarnas" aria-labelledby="qarnas-title">
+      <div ref={root} className="qarnas">
       <div className="qarnas__stage">
         <div className="qarnas__glow" aria-hidden="true" />
         <div className="wrap qarnas__words">
@@ -43,6 +45,8 @@ export function Qarnas() {
         </div>
         <img className="qarnas__aircraft" src="/media/qarnas-aircraft.webp" width={1256} height={388} alt="" decoding="async" />
       </div>
+      </div>
+      <QarnasSystem />
     </section>
   );
 }
