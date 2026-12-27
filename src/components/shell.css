@@ -39,7 +39,7 @@ main:focus, main [tabindex='-1']:focus { outline: none; }
 .site-footer__credits { margin-left: auto; color: var(--muted); font-size: 0.9rem; }
 @media (max-width: 699px) {
   .site-footer__row { justify-content: space-between; }
-  .site-footer__credits { flex: 1; margin-left: 0; }
+  .site-footer__credits { flex: 1 1 60%; margin-left: 0; }
 }
 
 .page-cover { position: fixed; inset: 0; z-index: 40; visibility: hidden; pointer-events: none; background: var(--navy-900); }
