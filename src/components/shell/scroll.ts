@@ -51,9 +51,16 @@ function anchorY(el: HTMLElement) {
   return Math.max(0, Math.round(top + window.scrollY + Math.min(0, gap - HEADER - 24)));
 }
 
-function readStore(): Record<string, number> {
+/** The first page of every visit has the key "default", so the path tells those apart. */
+const slot = (pathname: string, key: string) => `${pathname.replace(/\/$/, '')}#${key}`;
+
+/** Only a reload or back/forward returns to an old position. A new visit starts at the top. */
+function readStore(place: string): Record<string, number> {
   try {
-    return JSON.parse(sessionStorage.getItem(STORE) ?? '{}');
+    const store = JSON.parse(sessionStorage.getItem(STORE) ?? '{}');
+    const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    if (entry?.type === 'navigate') delete store[place];
+    return store;
   } catch {
     return {};
   }
@@ -65,9 +72,10 @@ export function useRouteScroll(main: RefObject<HTMLElement | null>) {
   const type = useNavigationType();
   const reduced = useReducedMotion();
   const saved = useRef<Record<string, number> | null>(null);
-  const currentKey = useRef(key);
+  const place = slot(pathname, key);
+  const currentKey = useRef(place);
   const lastPath = useRef<string | null>(null);
-  saved.current ??= readStore();
+  saved.current ??= readStore(place);
 
   useEffect(() => {
     ScrollTrigger.clearScrollMemory('manual');
@@ -90,10 +98,10 @@ export function useRouteScroll(main: RefObject<HTMLElement | null>) {
     const first = lastPath.current === null;
     const samePage = lastPath.current === pathname;
     lastPath.current = pathname;
-    currentKey.current = key;
+    currentKey.current = place;
 
     const el = main.current!;
-    const restored = type === 'POP' ? saved.current![key] : undefined;
+    const restored = type === 'POP' ? saved.current![place] : undefined;
     const id = decodeURIComponent(hash.slice(1));
     const target = () => (id ? document.getElementById(id) : null);
     const goal = () => {
