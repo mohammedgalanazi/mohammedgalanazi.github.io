@@ -21,7 +21,7 @@ const meta = (html, attr, name, value) =>
 
 const missing = [];
 for (const p of projects)
-  for (const m of [p.hero, ...p.gallery])
+  for (const m of [p.hero, ...p.gallery, ...(p.parts ? [p.parts.media] : [])])
     for (const path of [m.src, m.poster].filter(Boolean))
       await access(join(dist, path)).catch(() => missing.push(`${p.slug}: ${path}`));
 if (missing.length) throw new Error(`prerender: media referenced in src/content/projects.ts is not in ${dist}:\n  ${missing.join('\n  ')}`);

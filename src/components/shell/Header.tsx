@@ -7,6 +7,7 @@ import { pauseScroll, resumeScroll } from './scroll';
 const sections = [
   { label: 'Work', to: '/#work' },
   { label: 'Skills', to: '/#skills' },
+  { label: 'Experience', to: '/#experience' },
   { label: 'About', to: '/#about' },
 ];
 

@@ -1,0 +1,52 @@
+/* Backdrop: chart grid with a soft sky-blue glow. */
+.airspace { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse 70% 60% at 82% 0%, rgb(56 189 248 / 0.1), transparent 70%), radial-gradient(ellipse 60% 50% at 0% 100%, rgb(245 165 36 / 0.055), transparent 70%); }
+.airspace-grid, .airspace-torch { background-size: var(--cell) var(--cell); }
+.airspace-grid { position: absolute; inset: 0 0 calc(-1 * var(--cell)); background-image: linear-gradient(rgb(148 178 220 / 0.075) 1px, transparent 1px), linear-gradient(90deg, rgb(148 178 220 / 0.075) 1px, transparent 1px); }
+.airspace-torch { position: absolute; left: 0; top: 0; width: 520px; height: 520px; opacity: 0; transition: opacity 0.4s; background-image: linear-gradient(rgb(56 189 248 / 0.34) 1px, transparent 1px), linear-gradient(90deg, rgb(56 189 248 / 0.34) 1px, transparent 1px); mask-image: radial-gradient(circle, #000, transparent 68%); }
+
+/* Waypoint route */
+.route { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; }
+.route path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 10; opacity: 0.6; }
+.route circle { fill: var(--navy-950); stroke: var(--accent); stroke-width: 2.5; }
+.route text { fill: var(--accent); font: 600 13px var(--font-head); letter-spacing: 0.06em; }
+
+/* Drone */
+.flyer { position: fixed; left: 0; top: 0; z-index: 30; width: 220px; height: 220px; visibility: hidden; pointer-events: none; will-change: transform; filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.45)); }
+.drone { display: block; width: 100%; height: 100%; }
+/* Thin lines vanish when the drone is small, so they get heavier. */
+.flyer[data-small] .drone g { stroke-width: 16; }
+.flyer[data-small] .drone circle { stroke-opacity: 1; stroke-width: 9; }
+.flyer[data-small] .drone-prop { stroke-width: 11; }
+.drone-prop { animation: prop 0.32s linear infinite; }
+.flyer[data-landed] /* Thin lines vanish when the drone is small, so they get heavier. */
+.flyer[data-small] .drone g { stroke-width: 16; }
+.flyer[data-small] .drone circle { stroke-opacity: 1; stroke-width: 9; }
+.flyer[data-small] .drone-prop { stroke-width: 11; }
+.drone-prop { animation-play-state: paused; }
+@keyframes prop { to { transform: rotate(360deg); } }
+
+/* Radar in the hero */
+.radar { position: relative; aspect-ratio: 1; }
+.radar-rings { position: absolute; inset: 0; width: 100%; height: 100%; }
+.radar-rings circle { fill: none; stroke: var(--sky); }
+.radar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 78%, rgb(56 189 248 / 0.26) 100%); animation: sweep 6s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+.radar-pad { position: absolute; inset: 21%; }
+.radar .drone { padding: 19%; }
+
+/* Detection brackets */
+.frame { position: relative; }
+.frame-corners {
+  --b: linear-gradient(var(--sky) 0 0); --l: 26px; --t: 3px;
+  position: absolute; inset: -28px; opacity: 0; pointer-events: none; transition: inset 0.5s var(--ease), opacity 0.3s;
+  background: var(--b) 0 0 / var(--l) var(--t), var(--b) 0 0 / var(--t) var(--l), var(--b) 100% 0 / var(--l) var(--t), var(--b) 100% 0 / var(--t) var(--l), var(--b) 0 100% / var(--l) var(--t), var(--b) 0 100% / var(--t) var(--l), var(--b) 100% 100% / var(--l) var(--t), var(--b) 100% 100% / var(--t) var(--l);
+  background-repeat: no-repeat;
+}
+.frame-tag { position: absolute; left: -10px; top: -10px; padding: 4px 9px; background: var(--sky); color: var(--navy-950); font: 600 14px/1.3 var(--font-head); opacity: 0; transition: opacity 0.3s 0.25s; pointer-events: none; }
+.frame[data-locked] .frame-corners { inset: -10px; opacity: 1; }
+.frame[data-locked] .frame-tag { opacity: 1; }
+
+@media (max-width: 699px) { .frame-corners { inset: -14px; } .frame[data-locked] .frame-corners { inset: -8px; } }
+
+/* Landing pad in the footer */
+.landing { display: grid; place-items: center; width: 64px; height: 64px; border: 2px solid var(--accent); border-radius: 50%; color: var(--accent); font: 600 1.5rem/1 var(--font-head); }

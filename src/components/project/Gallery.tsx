@@ -26,6 +26,18 @@ export function GalleryRow({ items }: { items: Media[] }) {
   );
 }
 
+/** Justified rows: pictures of different shapes share a row at one height. */
+export function GalleryWall({ items }: { items: Media[] }) {
+  const rows: Media[][] = [];
+  let width = Infinity;
+  for (const m of items) {
+    if (width > 1.8) { rows.push([]); width = 0; }
+    rows.at(-1)!.push(m);
+    width += m.aspect;
+  }
+  return <div className="pp-wall">{rows.map((r) => <div key={r[0].src} className="pp-wall-row">{r.map((m) => <Figure key={m.src} media={m} />)}</div>)}</div>;
+}
+
 export function GalleryStrips({ items }: { items: Media[] }) {
   return <div className="pp-strips">{items.map((m) => <Figure key={m.src} media={m} strip />)}</div>;
 }

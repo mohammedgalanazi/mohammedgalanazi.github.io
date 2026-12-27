@@ -7,7 +7,7 @@ const winner = projects.find((p) => p.award);
 export function About() {
   const [first, ...rest] = site.about;
   return (
-    <section id="about" className="about" aria-labelledby="about-title">
+    <section id="about" className="about" data-wp aria-labelledby="about-title">
       <div className="wrap">
         <h2 className="h2" id="about-title">About</h2>
         <div className="about-grid">

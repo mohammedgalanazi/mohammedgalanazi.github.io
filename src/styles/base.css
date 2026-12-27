@@ -1,18 +1,21 @@
 :root {
-  --navy-950: #111a28;
-  --navy-900: #182335;
-  --navy-800: #212f45;
-  --navy-600: #3c5070;
-  --line: #33445f;
-  --text: #f3f5f8;
-  --muted: #b3c0d2;
-  --accent: #f08a4b;
+  --navy-950: #0a1322;
+  --navy-900: #0f1c30;
+  --navy-800: #132238;
+  --navy-600: #38547d;
+  --line: #24374f;
+  --text: #f3f6fb;
+  --muted: #a9b6ca;
+  --accent: #f5a524;
+  --sky: #38bdf8;
+  --cell: 44px;
   --max: 1320px;
   --gutter: clamp(20px, 4vw, 64px);
   --section: clamp(96px, 13vw, 200px);
   --radius: 6px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font: 'Archivo Variable', system-ui, sans-serif;
+  --font: 'Inter Variable', system-ui, sans-serif;
+  --font-head: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-ar: 'IBM Plex Sans Arabic', system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -21,14 +24,16 @@ html { background: var(--navy-950); color: var(--text); font-family: var(--font)
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: clip; }
-body { overflow-x: clip; min-height: 100svh; }
+body { position: relative; overflow-x: clip; min-height: 100svh; }
+::selection { background: var(--accent); color: var(--navy-950); }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+h1, h2, h3, .display { font-family: var(--font-head); }
 h1, h2, h3 { font-weight: 640; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
-.display { font-size: clamp(3rem, 9.4vw, 9rem); font-stretch: 118%; font-weight: 700; line-height: 0.94; letter-spacing: -0.035em; }
-.h2 { font-size: clamp(2.1rem, 4.6vw, 4.2rem); font-stretch: 110%; }
+.display { font-size: clamp(3rem, 9.4vw, 9rem); font-weight: 700; line-height: 0.94; letter-spacing: -0.035em; }
+.h2 { font-size: clamp(2.1rem, 4.6vw, 4.2rem); }
 .h3 { font-size: clamp(1.25rem, 1.7vw, 1.6rem); line-height: 1.2; }
 .lead { font-size: clamp(1.2rem, 1.7vw, 1.55rem); line-height: 1.45; color: var(--muted); max-width: 34em; text-wrap: pretty; }
 p { max-width: 64ch; text-wrap: pretty; }

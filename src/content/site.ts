@@ -2,6 +2,8 @@ import type { Link } from './types';
 
 export const site = {
   name: 'Mohammed Alanazi',
+  fields: 'Unmanned systems, robotics and computer vision',
+  tagline: 'Autonomous systems that see, fly and decide.',
   intro: 'I build drones, robot arms and the AI that runs them.',
   about: [
     "I am a product development engineer and a master's student in unmanned aircraft systems at KFUPM.",

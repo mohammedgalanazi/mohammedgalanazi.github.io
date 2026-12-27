@@ -19,6 +19,10 @@ export interface Challenge { problem: string; solution: string }
 export interface ToolGroup { group: string; items: string[] }
 export interface Link { label: string; href: string }
 
+/** Box position and size are fractions of the photo. */
+export interface Mark { label: string; box: [x: number, y: number, w: number, h: number]; at?: 'top' | 'bottom' | 'right' }
+export interface Parts { title: string; text: string; media: Media; marks: Mark[] }
+
 export interface Project {
   slug: string;
   title: string;
@@ -32,12 +36,19 @@ export interface Project {
   hero: Media;
   problem: string;
   built: Block[];
+  /** How it works, in order. */
+  steps?: Block[];
+  /** A photo with labelled boxes. */
+  parts?: Parts;
+  specs?: [string, string][];
   metrics: Metric[];
   tables?: Table[];
   resultNote?: string;
   challenges: Challenge[];
   tools: ToolGroup[];
   gallery: Media[];
+  /** What I would do next. */
+  next?: string[];
   links?: Link[];
   credit?: { text: string; link?: Link };
 }

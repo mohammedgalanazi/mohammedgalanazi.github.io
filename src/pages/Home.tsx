@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Qarnas } from '../components/Qarnas';
 import { About } from '../components/home/About';
+import { Experience } from '../components/home/Experience';
 import { Hero } from '../components/home/Hero';
 import { Skills } from '../components/home/Skills';
 import { Work } from '../components/home/Work';
@@ -21,6 +22,7 @@ export function Home() {
       <Qarnas />
       <Work />
       <Skills />
+      <Experience />
       <About />
     </>
   );

@@ -9,6 +9,8 @@ export function Footer() {
           <a key={l.href} className="site-footer__link" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
         ))}
         <p className="site-footer__credits">Built with GSAP, Lenis and React Bits</p>
+        {/* The drone lands here at the end of every page. */}
+        <span className="landing" data-landing aria-hidden="true">H</span>
       </div>
     </footer>
   );

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { gsap, useGSAP } from '../lib/motion';
+import { Airspace } from './theme/Airspace';
 import { Footer } from './shell/Footer';
 import { Header } from './shell/Header';
 import { useRouteScroll, useSmoothScroll } from './shell/scroll';
@@ -32,9 +33,10 @@ export function Shell() {
   return (
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>Skip to content</a>
+      <Airspace />
       <Header onMenu={setMenuOpen} />
       <main id="main" ref={main} tabIndex={-1} inert={menuOpen}><Outlet /></main>
-      <div inert={menuOpen}><Footer /></div>
+      <div className="shell-foot" inert={menuOpen}><Footer /></div>
       <div ref={cover} className="page-cover" aria-hidden="true" />
     </>
   );

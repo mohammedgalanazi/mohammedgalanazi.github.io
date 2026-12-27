@@ -2,10 +2,11 @@ import { useRef, useState, useSyncExternalStore, type CSSProperties, type FocusE
 import { Link } from 'react-router';
 import { projects } from '../../content/projects';
 import { gsap, ScrollTrigger, useGSAP } from '../../lib/motion';
+import { Frame } from '../theme/Frame';
 import { MediaView } from '../MediaView';
 
-// The pinned layout also needs enough height for six names and their details.
-const PINNED = '(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)';
+// The pinned layout also needs enough height for eight names and their details.
+const PINNED = '(min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)';
 const subscribe = (cb: () => void) => {
   const m = matchMedia(PINNED);
   m.addEventListener('change', cb);
@@ -16,7 +17,7 @@ const matches = () => matchMedia(PINNED).matches;
 export function Work() {
   const pinned = useSyncExternalStore(subscribe, matches, () => false);
   return (
-    <section id="work" className="work" aria-labelledby="work-title">
+    <section id="work" className="work" data-wp aria-labelledby="work-title">
       {pinned ? <Showcase /> : <Stack />}
     </section>
   );
@@ -66,7 +67,6 @@ function Showcase() {
             {projects.map((p, i) => (
               <div key={p.slug} id={`work-${p.slug}`} className={`show-detail ${i === current ? 'is-current' : ''}`} aria-hidden={i !== current}>
                 <p className="show-lead">{p.lead}</p>
-                <p className="work-meta">{p.field}</p>
                 {p.award && <p className="work-award">{p.award}</p>}
               </div>
             ))}
@@ -75,7 +75,7 @@ function Showcase() {
         <div className="show-stage">
           {projects.map((p, i) => (
             <div key={p.slug} className={`show-media ${i === current ? 'is-current' : ''}`} style={{ '--aspect': p.hero.aspect } as CSSProperties} inert={i !== current}>
-              <MediaView media={p.hero} active={i === current} eager={i === 0} />
+              <Frame tag={p.field}><MediaView media={p.hero} active={i === current} load={Math.abs(i - current) <= 1} /></Frame>
             </div>
           ))}
         </div>
@@ -91,11 +91,10 @@ function Stack() {
       <ul className="stack-list" role="list">
         {projects.map((p) => (
           <li key={p.slug} className="stack-item">
-            <div className="stack-media" style={{ '--aspect': p.hero.aspect } as CSSProperties}><MediaView media={p.hero} /></div>
+            <div className="stack-media" style={{ '--aspect': p.hero.aspect } as CSSProperties}><Frame tag={p.field}><MediaView media={p.hero} /></Frame></div>
             <div>
               <h3 className="stack-name"><Link to={`/projects/${p.slug}`}>{p.short}</Link></h3>
               <p className="stack-lead">{p.lead}</p>
-              <p className="work-meta">{p.field}</p>
               {p.award && <p className="work-award">{p.award}</p>}
             </div>
           </li>
