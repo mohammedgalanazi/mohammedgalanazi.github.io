@@ -2,14 +2,10 @@ name: Publish site
 on:
   push:
     branches: [main]
-  # GitHub's own branch build publishes the raw source on every push. Publish again after it.
-  # Not needed once Settings > Pages > Source is set to GitHub Actions.
-  workflow_run:
-    workflows: ['pages build and deployment']
-    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -32,5 +28,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # Until Settings > Pages > Source is "GitHub Actions", GitHub also publishes the raw
+      # source on every push. Wait for that run, so the built site is published last.
+      - name: Wait for GitHub's branch build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 40); do
+            left=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=dynamic" \
+              --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            [ "$left" = 0 ] && break
+            sleep 5
+          done
       - id: deployment
         uses: actions/deploy-pages@v4
